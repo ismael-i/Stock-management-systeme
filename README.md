@@ -1,0 +1,1 @@
+Installation via npm only 

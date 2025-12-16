@@ -1,0 +1,8 @@
+node_modules
+.env
+.next/
+package-lock.json
+.env.local
+messages.zip
+.gitattributes
+git-filter-repo.py
