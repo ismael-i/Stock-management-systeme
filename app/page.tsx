@@ -1,10 +1,11 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Package, ArrowRight, BarChart3, Users, Shield, Zap } from "lucide-react"
+import Orb from "@/components/bitsStyle/Orb"
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#060B27]">
       {/* Header */}
       <header className="border-b border-border">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
@@ -12,7 +13,7 @@ export default function HomePage() {
             <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
               <Package className="w-6 h-6 text-primary-foreground" />
             </div>
-            <span className="text-xl font-bold text-foreground">StockPro</span>
+            <span className="text-xl font-bold text-white">StockPro</span>
           </div>
           <Link href="/auth/login">
             <Button>Se connecter</Button>
@@ -21,24 +22,34 @@ export default function HomePage() {
       </header>
 
       {/* Hero */}
-      <section className="container mx-auto px-4 py-24 text-center">
-        <div className="inline-flex items-center gap-2 bg-secondary text-secondary-foreground px-4 py-2 rounded-full text-sm font-medium mb-6">
-          <Zap className="w-4 h-4" />
-          Gestion de stock nouvelle génération
+      <section className="container mx-auto px-4 py-24 text-center relative">
+        <div style={{ width: '100%', height: '600px', position: 'relative' }}>
+          <Orb
+            hoverIntensity={0.5}
+            rotateOnHover={true}
+            hue={0}
+            forceHoverState={false}
+          />
+          <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+            <div className="inline-flex items-center gap-2 bg-secondary text-secondary-foreground px-4 py-2 rounded-full text-sm font-medium mb-6">
+              <Zap className="w-4 h-4" />
+              Gestion de stock nouvelle génération
+            </div>
+            <h1 className="text-5xl font-bold text-white mb-6 text-balance max-w-4xl mx-auto leading-tight">
+              Gérez votre stock avec précision et efficacité
+            </h1>
+            <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto text-pretty">
+              Une plateforme complète pour gérer vos entrées, sorties, et suivre votre inventaire en temps réel avec des
+              statistiques détaillées.
+            </p>
+            <Link href="/auth/login">
+              <Button size="lg" className="gap-2">
+                Accéder à la plateforme
+                <ArrowRight className="w-4 h-4" />
+              </Button>
+            </Link>
+          </div>
         </div>
-        <h1 className="text-5xl font-bold text-foreground mb-6 text-balance max-w-4xl mx-auto leading-tight">
-          Gérez votre stock avec précision et efficacité
-        </h1>
-        <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto text-pretty">
-          Une plateforme complète pour gérer vos entrées, sorties, et suivre votre inventaire en temps réel avec des
-          statistiques détaillées.
-        </p>
-        <Link href="/auth/login">
-          <Button size="lg" className="gap-2">
-            Accéder à la plateforme
-            <ArrowRight className="w-4 h-4" />
-          </Button>
-        </Link>
       </section>
 
       {/* Features */}
